@@ -28,25 +28,25 @@
     });
   }
 
-  /* ---------- Home: line the poster row up with the menu ----------
+  /* ---------- Line the page content up with the menu ----------
      Left edge = site title, right edge = last menu link ("About").
      Only when the desktop menu is showing; the mobile layout is untouched. */
-  var home = document.querySelector('main.home');
+  var main = document.querySelector('main');
   var titleLink = document.querySelector('.site-title a');
   var lastLink = document.querySelector('.nav a:last-child');
-  if (home && titleLink && lastLink) {
-    var fitHome = function () {
-      if (lastLink.offsetParent === null) { home.classList.remove('fit'); return; }
+  if (main && titleLink && lastLink) {
+    var fit = function () {
+      if (lastLink.offsetParent === null) { main.classList.remove('fit'); return; }
       var x = titleLink.getBoundingClientRect().left;
       var w = lastLink.getBoundingClientRect().right - x;
-      home.style.setProperty('--home-x', x + 'px');
-      home.style.setProperty('--home-w', w + 'px');
-      home.classList.add('fit');
+      main.style.setProperty('--fit-x', x + 'px');
+      main.style.setProperty('--fit-w', w + 'px');
+      main.classList.add('fit');
     };
-    fitHome();
-    window.addEventListener('resize', fitHome);
-    window.addEventListener('load', fitHome);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHome);
+    fit();
+    window.addEventListener('resize', fit);
+    window.addEventListener('load', fit);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
   }
 
   /* ---------- Still galleries ---------- */

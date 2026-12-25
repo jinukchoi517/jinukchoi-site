@@ -196,12 +196,20 @@ main.home { padding-bottom: 5vw; }
   .fe > .b { grid-area: var(--d); z-index: var(--zd); }
 }
 
-/* Home (desktop): the poster row spans from the site title's left edge to the
-   last menu link's right edge. js/site.js measures both and sets --home-x / --home-w. */
-main.home.fit .fe {
-  grid-template-columns: var(--home-x) repeat(14, calc(var(--home-w) / 14)) minmax(0, 1fr);
-  grid-template-rows: repeat(12, calc(var(--home-w) / 28 + .8px)) repeat(3, minmax(calc(var(--container-width) * .0215), auto));
+/* Desktop menu showing: every page's content spans from the site title's left edge
+   to the last menu link's right edge ("About"). js/site.js measures both and sets
+   --fit-x / --fit-w on <main>. The 14 content columns then share that width. */
+main.fit .fe {
+  --container-width: var(--site-max-width);
+  grid-template-columns: var(--fit-x) repeat(14, calc(var(--fit-w) / 14)) minmax(0, 1fr);
 }
+main.home.fit .fe {
+  grid-template-rows: repeat(12, calc(var(--fit-w) / 28 + .8px)) repeat(3, minmax(calc(var(--container-width) * .0215), auto));
+}
+/* videos and still galleries grow with the width, so keep a fixed gap under them */
+main.fit .b.video, main.fit .b.gallery { padding-bottom: 20px; }
+/* About photo: keep its shape as it grows */
+main.fit .b.image.fill img { position: static; align-self: flex-start; height: auto; aspect-ratio: 150 / 129; }
 
 /* text blocks */
 .b.text { display: block; }
