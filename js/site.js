@@ -28,6 +28,27 @@
     });
   }
 
+  /* ---------- Home: line the poster row up with the menu ----------
+     Left edge = site title, right edge = last menu link ("About").
+     Only when the desktop menu is showing; the mobile layout is untouched. */
+  var home = document.querySelector('main.home');
+  var titleLink = document.querySelector('.site-title a');
+  var lastLink = document.querySelector('.nav a:last-child');
+  if (home && titleLink && lastLink) {
+    var fitHome = function () {
+      if (lastLink.offsetParent === null) { home.classList.remove('fit'); return; }
+      var x = titleLink.getBoundingClientRect().left;
+      var w = lastLink.getBoundingClientRect().right - x;
+      home.style.setProperty('--home-x', x + 'px');
+      home.style.setProperty('--home-w', w + 'px');
+      home.classList.add('fit');
+    };
+    fitHome();
+    window.addEventListener('resize', fitHome);
+    window.addEventListener('load', fitHome);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHome);
+  }
+
   /* ---------- Still galleries ---------- */
   document.querySelectorAll('.gallery').forEach(function (g) {
     var main = g.querySelector('.g-main');

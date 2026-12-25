@@ -196,6 +196,13 @@ main.home { padding-bottom: 5vw; }
   .fe > .b { grid-area: var(--d); z-index: var(--zd); }
 }
 
+/* Home (desktop): the poster row spans from the site title's left edge to the
+   last menu link's right edge. js/site.js measures both and sets --home-x / --home-w. */
+main.home.fit .fe {
+  grid-template-columns: var(--home-x) repeat(14, calc(var(--home-w) / 14)) minmax(0, 1fr);
+  grid-template-rows: repeat(12, calc(var(--home-w) / 28 + .8px)) repeat(3, minmax(calc(var(--container-width) * .0215), auto));
+}
+
 /* text blocks */
 .b.text { display: block; }
 .b.text > :first-child { margin-top: 0; }
