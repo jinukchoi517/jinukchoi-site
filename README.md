@@ -67,4 +67,5 @@ favicon.ico 외 2개    브라우저 탭 아이콘
 images/share/        공유 미리보기 이미지
 fonts/               Almarai, Libre Baskerville (오픈 라이선스, 사이트에 포함)
 images/, s/          1번 단계에서 채워지는 이미지와 CV PDF
+sitemap.xml, robots.txt   검색 엔진용 페이지 목록 (페이지를 추가하면 sitemap.xml에도 한 줄 추가)
 ```

@@ -291,7 +291,7 @@ main {
   main.about .fe { grid-template-columns: var(--fit-x) 163px 40px calc(var(--about-w) - 203px) minmax(0, 1fr); }
   main.about .fe > .b.btn-l, main.about .fe > .b.btn-r { width: var(--btn-w); }
   main.about .fe > .b.btn-r { margin-left: calc(var(--btn-w) + 56px); }
-  main.about .b.image.fill img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; aspect-ratio: auto; object-position: 40% 50%; }
+  main.about .b.image.fill img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; aspect-ratio: auto; object-position: 20% 50%; }
 }
 
 /* image blocks */
@@ -305,8 +305,8 @@ main {
   object-position: 50% 50%;
 }
 .b.image.contain img { object-fit: contain; }
-/* About photo: a square */
-.b.image.fill img { aspect-ratio: 1 / 1; }
+/* About photo: a square on phones, showing the head and shoulders of the portrait */
+.b.image.fill img { aspect-ratio: 1 / 1; object-position: 45% 25%; }
 
 /* video embeds */
 .embed { position: relative; width: 100%; background: #000; }
