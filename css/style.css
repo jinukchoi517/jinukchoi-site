@@ -335,6 +335,17 @@ main {
 /* no browser focus ring: after a click it made one button's outline look thicker than the other's */
 .btn:focus, .btn:focus-visible { outline: none; }
 
+/* ---------- Previous / next links at the bottom of the work pages ---------- */
+.pager-row { display: flex; justify-content: space-between; gap: 24px; }
+.pager-row a { white-space: nowrap; }
+
+/* ---------- Hover feedback (devices with a mouse) ---------- */
+@media (hover: hover) {
+  main.home .b.image a img { transition: opacity .2s ease; }
+  main.home .b.image a:hover img { opacity: .82; }
+  .b.text a:hover, .pager-row a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; }
+}
+
 /* ---------- Gallery (slideshow + thumbnail strip) ---------- */
 .b.gallery { display: block; }
 .g-main {
@@ -352,7 +363,7 @@ main {
   opacity: 0;
   transition: opacity .6s ease;
 }
-.g-main img.on { opacity: 1; }
+.g-main img.on { opacity: 1; cursor: zoom-in; }
 .g-arrow {
   position: absolute;
   top: 50%;
@@ -380,6 +391,48 @@ main {
   transition: opacity .3s ease;
 }
 .g-track img.on { opacity: 1; }
+
+/* ---------- Full-screen view of a still (opens when the big still is clicked) ---------- */
+.lightbox {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, .96);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .2s ease, visibility 0s linear .2s;
+  -webkit-tap-highlight-color: transparent;
+}
+.lightbox.open { opacity: 1; visibility: visible; transition: opacity .2s ease, visibility 0s; }
+.lightbox img {
+  display: block;
+  max-width: 94vw;
+  max-height: 88vh;
+  width: auto; height: auto;
+  object-fit: contain;
+  cursor: pointer;
+  -webkit-user-select: none; user-select: none;
+}
+.lightbox button {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  background: transparent center / 26px 26px no-repeat;
+  cursor: pointer;
+}
+@media (hover: hover) { .lightbox button:hover { background-color: rgba(255, 255, 255, .12); } }
+.lightbox button:focus { outline: none; }
+.lightbox button:focus-visible { outline: 1px solid rgba(255, 255, 255, .6); }
+.lightbox .lb-close { top: 8px; right: 8px; width: 48px; height: 48px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 4l16 16M20 4L4 20' fill='none' stroke='%23fff' stroke-width='1.4'/%3E%3C/svg%3E"); }
+.lightbox .lb-prev, .lightbox .lb-next { top: 50%; width: 56px; height: 80px; margin-top: -40px; }
+.lightbox .lb-prev { left: 0; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M15.5 3.5 7 12l8.5 8.5' fill='none' stroke='%23fff' stroke-width='1.4'/%3E%3C/svg%3E"); }
+.lightbox .lb-next { right: 0; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8.5 3.5 17 12l-8.5 8.5' fill='none' stroke='%23fff' stroke-width='1.4'/%3E%3C/svg%3E"); }
+.lb-count { position: absolute; left: 0; right: 0; bottom: 14px; text-align: center; color: rgba(255, 255, 255, .75); font-size: 12px; letter-spacing: .04em; }
+html.lb-lock { overflow: hidden; }
+@supports (scrollbar-gutter: stable) { html.lb-lock { overflow: hidden; scrollbar-gutter: stable; } }
 
 /* ---------- Contact form ---------- */
 .b.form { display: block; background: rgba(0, 0, 0, .26); }

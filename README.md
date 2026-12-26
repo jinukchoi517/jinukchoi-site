@@ -50,6 +50,10 @@ Squarespace 사이트를 같은 디자인으로 다시 만든 정적 사이트�
 - **간격**: 블록 위쪽 간격은 클래스로 정합니다. `d-gs`/`m-gs`는 섹션 간격, `d-gh`/`m-gh`는 제목 아래 간격, `d-gp`/`m-gp`는 문단 간격, `d-gm`/`m-gm`는 영상·스틸 사이 간격입니다. 실제 크기는 `css/style.css` 위쪽의 `--gap-s`, `--gap-h`, `--gap-p`, `--gap-m`, `--gap-l`(상영 목록 줄 간격) 값 하나씩만 바꾸면 사이트 전체에 적용됩니다.
 - **전체 폭(PC)**: `css/style.css` 위쪽의 `--wide` 값이 제목~메뉴 폭이자 포스터·영상 폭입니다. `760px`을 바꾸면 사이트 전체 폭이 바뀝니다(항상 가로 가운데 정렬).
 - **상영 목록**: `<div class="cols">` 안에 `<p class="sqsrte-small">…</p>` 한 줄을 추가하면 됩니다. PC에서는 자동으로 2단으로 나뉩니다.
+- **공유 미리보기**: 카카오톡·SNS에 주소를 붙였을 때 뜨는 이미지는 `images/share/` 안의 파일(1200×630)입니다. 같은 이름으로 덮어쓰면 바뀝니다. 설명 문구는 각 `.html` 위쪽의 `description`, `og:description`, `twitter:description` 세 곳입니다.
+- **탭 아이콘**: `favicon.ico`, `favicon-32.png`, `apple-touch-icon.png` 세 파일입니다.
+- **이전/다음 작품 링크**: 작품 페이지 맨 아래 `pager-row` 안의 링크입니다. 작품을 추가하면 앞뒤 페이지의 링크도 함께 고쳐야 합니다.
+- **스틸 크게 보기**: 큰 스틸을 누르면 화면 가득 열립니다. `g-main` 안의 이미지 목록을 그대로 쓰므로 따로 고칠 것은 없습니다.
 
 GitHub 저장소에서 파일을 열고 연필 아이콘으로 고친 뒤 Commit하면 1~2분 안에 사이트에 반영됩니다.
 
@@ -58,7 +62,9 @@ GitHub 저장소에서 파일을 열고 연필 아이콘으로 고친 뒤 Commit
 ```
 index.html, emptycan.html, hairuniverse.html, beyondtheline.html, reel.html, about.html, 404.html
 css/style.css        디자인 전체
-js/site.js           모바일 메뉴, 스틸 갤러리, 메뉴 폭에 맞춘 정렬
+js/site.js           모바일 메뉴, 스틸 갤러리와 크게 보기, 메뉴 폭에 맞춘 정렬
+favicon.ico 외 2개    브라우저 탭 아이콘
+images/share/        공유 미리보기 이미지
 fonts/               Almarai, Libre Baskerville (오픈 라이선스, 사이트에 포함)
 images/, s/          1번 단계에서 채워지는 이미지와 CV PDF
 ```
