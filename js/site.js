@@ -58,10 +58,11 @@
   });
 
   /* ---------- Home posters: a short clip plays while the mouse is on a poster ----------
-     Only on devices with a mouse, and not when the visitor asked for reduced motion.
-     The clip is fetched the first time its poster is pointed at. */
+     Only on devices with a mouse. The clip is fetched the first time its poster is pointed at.
+     (It plays even when "animation effects" are turned off on the computer, because it only
+     starts when the visitor points at a poster.) */
   var mq = function (q) { return window.matchMedia && window.matchMedia(q).matches; };
-  if (mq('(hover: hover) and (pointer: fine)') && !mq('(prefers-reduced-motion: reduce)')) {
+  if (mq('(hover: hover) and (pointer: fine)')) {
     document.querySelectorAll('a[data-clip]').forEach(function (a) {
       var v = null, inside = false, timer = 0;
       var start = function () {

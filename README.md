@@ -54,7 +54,7 @@ Squarespace 사이트를 같은 디자인으로 다시 만든 정적 사이트�
 - **공유 미리보기**: 카카오톡·SNS에 주소를 붙였을 때 뜨는 이미지는 `images/share/` 안의 파일(1200×630)입니다. 같은 이름으로 덮어쓰면 바뀝니다. 설명 문구는 각 `.html` 위쪽의 `description`, `og:description`, `twitter:description` 세 곳입니다.
 - **탭 아이콘**: `favicon.ico`, `favicon-32.png`, `apple-touch-icon.png` 세 파일입니다.
 - **이전/다음 작품 링크**: 작품 페이지 맨 아래 `pager-row` 안의 링크입니다. 작품을 추가하면 앞뒤 페이지의 링크도 함께 고쳐야 합니다.
-- **Trailer / Full Film 전환**: Empty Can과 Hair Universe는 영상 자리가 하나이고, 그 위의 `<p class="vtabs …">` 안 링크를 누르면 영상이 바뀝니다. 각 링크의 `data-src`가 영상 주소, `data-ratio`가 화면 비율, `href`는 Vimeo·YouTube의 원래 페이지 주소입니다. 처음에 보이는 영상은 바로 아래 `<iframe src="…">`의 주소입니다. 주소 끝에 `#film`을 붙이면(예: `jinukchoi.com/emptycan#film`) 본편이 선택된 상태로 열립니다.
+- **Trailer / Full Film 전환**: Empty Can, Hair Universe, Beyond the Line은 영상 자리가 하나이고, 그 위의 `<p class="vtabs …">` 안 링크를 누르면 영상이 바뀝니다. 각 링크의 `data-src`가 영상 주소, `data-ratio`가 화면 비율, `href`는 Vimeo·YouTube의 원래 페이지 주소입니다. 처음에 보이는 영상은 바로 아래 `<iframe src="…">`의 주소입니다. 주소 끝에 `#film`을 붙이면(예: `jinukchoi.com/emptycan#film`) 본편이 선택된 상태로 열립니다.
 - **홈 포스터 클립**: PC에서 포스터에 마우스를 올리면 `video/` 폴더의 짧은 무음 영상(480×720, 약 6초)이 포스터 위에서 재생됩니다. 같은 이름의 `.mp4`로 덮어쓰면 바뀌고, `index.html`의 `data-clip="video/….mp4?v=…"`에서 `?v=` 뒤 글자를 아무 값으로나 바꾸면 방문자에게 새 파일이 바로 보입니다. 휴대폰에서는 재생되지 않습니다.
 - **스틸 크게 보기**: 큰 스틸을 누르면 화면 가득 열립니다. `g-main` 안의 이미지 목록을 그대로 쓰므로 따로 고칠 것은 없습니다.
 
