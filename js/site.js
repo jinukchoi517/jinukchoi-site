@@ -15,23 +15,85 @@
     });
   }
 
-  /* ---------- Second video on a page ----------
-     It starts loading once the first video is in (or after 3 seconds at the latest),
-     so the top of the page comes up first. */
-  var laterFrames = document.querySelectorAll('iframe[data-src]');
-  if (laterFrames.length) {
-    var loadLater = function () {
-      laterFrames.forEach(function (f) {
-        if (!f.hasAttribute('src')) f.setAttribute('src', f.getAttribute('data-src'));
+  /* ---------- Trailer / Full Film ----------
+     One video frame; the links above it swap the video. The video that was playing stops,
+     and the other one is only loaded when it is asked for.
+     Adding #film to the address (e.g. /emptycan#film) opens the page with the film selected. */
+  document.querySelectorAll('.vtabs').forEach(function (tabs) {
+    var embed = tabs.parentNode.querySelector('.embed');
+    var links = Array.prototype.slice.call(tabs.querySelectorAll('a[data-src]'));
+    if (!embed || !links.length) return;
+    var show = function (a) {
+      if (a.getAttribute('aria-current') === 'true') return;
+      links.forEach(function (l) {
+        if (l === a) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current');
       });
+      /* a fresh frame instead of changing the old one, so the browser's Back button
+         still leaves the page in one step */
+      var old = embed.querySelector('iframe');
+      var frame = old.cloneNode(false);
+      frame.setAttribute('src', a.getAttribute('data-src'));
+      frame.setAttribute('title', a.getAttribute('data-title'));
+      embed.style.aspectRatio = a.getAttribute('data-ratio');
+      embed.replaceChild(frame, old);
     };
-    var firstFrame = document.querySelector('.embed iframe[src]');
-    if (!firstFrame || document.readyState === 'complete') loadLater();
-    else {
-      firstFrame.addEventListener('load', loadLater);
-      window.addEventListener('load', loadLater);
-      setTimeout(loadLater, 3000);
-    }
+    var fromAddress = function () {
+      var key = location.hash.replace('#', '');
+      var hit = links.filter(function (l) { return l.getAttribute('data-key') === key; })[0];
+      if (hit) show(hit);
+    };
+    links.forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;   /* open in a new tab as usual */
+        e.preventDefault();
+        show(a);
+        var key = a.getAttribute('data-key');
+        if (window.history && history.replaceState) {
+          history.replaceState(null, '', key ? '#' + key : location.pathname + location.search);
+        }
+      });
+    });
+    fromAddress();
+    window.addEventListener('hashchange', fromAddress);
+  });
+
+  /* ---------- Home posters: a short clip plays while the mouse is on a poster ----------
+     Only on devices with a mouse, and not when the visitor asked for reduced motion.
+     The clip is fetched the first time its poster is pointed at. */
+  var mq = function (q) { return window.matchMedia && window.matchMedia(q).matches; };
+  if (mq('(hover: hover) and (pointer: fine)') && !mq('(prefers-reduced-motion: reduce)')) {
+    document.querySelectorAll('a[data-clip]').forEach(function (a) {
+      var v = null, inside = false, timer = 0;
+      var start = function () {
+        inside = true;
+        clearTimeout(timer);
+        if (!v) {
+          v = document.createElement('video');
+          v.className = 'peek';
+          v.muted = true; v.loop = true; v.playsInline = true;
+          v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
+          v.setAttribute('aria-hidden', 'true'); v.tabIndex = -1;
+          v.addEventListener('playing', function () { if (inside) v.classList.add('on'); });
+          v.src = a.getAttribute('data-clip');
+          a.appendChild(v);
+        }
+        var p = v.play();
+        if (p && p.catch) p.catch(function () {});
+      };
+      var stop = function () {
+        inside = false;
+        if (!v) return;
+        v.classList.remove('on');
+        v.pause();
+        /* back to the first frame once the fade-out is over */
+        timer = setTimeout(function () { try { v.currentTime = 0; } catch (e) {} }, 350);
+      };
+      a.addEventListener('mouseenter', start);
+      a.addEventListener('mouseleave', stop);
+      a.addEventListener('focus', start);
+      a.addEventListener('blur', stop);
+      window.addEventListener('pagehide', stop);
+    });
   }
 
   /* ---------- Mobile menu ---------- */

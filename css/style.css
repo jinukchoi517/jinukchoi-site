@@ -338,8 +338,12 @@ main {
 /* video embeds */
 .embed { position: relative; width: 100%; background: #000; }
 .embed iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
-/* small caption under a video ("Trailer", "Full Film") */
-.vcap { margin: var(--gap-c) 0 0; }
+/* "Trailer / Full Film" links above a video: they swap the video in the frame below.
+   The one being shown is underlined, like the current page in the menu. */
+.vtabs { display: flex; align-items: baseline; margin: 0 0 var(--gap-p); }
+.vtabs a { padding: .7em .5em; margin: -.7em 1.1em -.7em -.5em; }   /* larger tap area, same look */
+.vtabs a[aria-current="true"] { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .28em; }
+@media (hover: hover) { .vtabs a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .28em; } }
 
 /* pill buttons */
 .b.button { display: flex; align-items: stretch; }
@@ -365,6 +369,19 @@ main {
 /* ---------- Previous / next links at the bottom of the work pages ---------- */
 .pager-row { display: flex; justify-content: space-between; gap: 24px; }
 .pager-row a { white-space: nowrap; }
+
+/* ---------- Home: a short silent clip plays over a poster while the mouse is on it ----------
+   js/site.js adds the <video class="peek"> on computers with a mouse; phones never load the clips. */
+main.home .b.image a { position: relative; }
+.peek {
+  position: absolute; top: 0; left: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity .3s ease;
+  pointer-events: none;
+}
+.peek.on { opacity: 1; }
 
 /* ---------- Hover feedback (devices with a mouse) ---------- */
 @media (hover: hover) {
