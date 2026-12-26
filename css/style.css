@@ -221,8 +221,9 @@ main.home.fit .fe {
 }
 /* videos and still galleries grow with the width, so keep a fixed gap under them */
 main.fit .b.video, main.fit .b.gallery { padding-bottom: 20px; }
-/* About photo: keep its shape as it grows */
-main.fit .b.image.fill img { position: static; align-self: flex-start; height: auto; aspect-ratio: 150 / 129; }
+/* About photo: 3.5 columns wide, right edge on the menu's right edge, and exactly as tall
+   as the rows it spans, so its bottom edge lines up with the CV buttons beside it */
+main.fit .b.image.fill img { left: calc(var(--fit-w) / 28); width: calc(100% - var(--fit-w) / 28); }
 
 /* text blocks */
 .b.text { display: block; }
