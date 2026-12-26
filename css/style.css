@@ -30,9 +30,9 @@
     --menu-gap: calc(2vw - 2px);    /* space under the menu text = 1.5 x the space above it */
     /* Width of the whole layout: the site title sits on its left edge, the last menu link on its
        right edge, and page content (posters, videos, text) fills the same width.
-       At most 1240px and 86% of the window; also limited by the window height so that a full-width
-       16:9 video still fits on screen; never narrower than 760px (or 86% of a small window). */
-    --wide: max(min(1240px, 86vw, calc((100vh - 7vw - 40px) * 1.778)), min(86vw, 760px));
+       760px, or 86% of the window when the window is narrower. Change 760px to make the site
+       wider or narrower. */
+    --wide: min(760px, 86vw);
   }
 }
 
@@ -120,7 +120,7 @@ p { margin: 1rem 0; line-height: 1.5; }
   display: inline-flex;
   align-items: center;
   padding: .1em 0;
-  margin-right: 1.1vw;
+  margin-right: min(1.1vw, 19px);   /* capped so the menu always fits the 760px layout */
   font-size: 1rem;
   line-height: 1.5;
   white-space: nowrap;
@@ -163,8 +163,8 @@ p { margin: 1rem 0; line-height: 1.5; }
 
 @media (min-width: 800px) {
   .header-wrap { padding: calc(1vw + var(--menu-top)) var(--site-gutter) 1vw; }
-  .header-inner { justify-content: space-between; min-height: 0; width: var(--wide); max-width: 100%; }
-  .site-title { font-size: min(calc(.5 * 1.2vw + 1rem), 1.5rem); margin-right: 2vw; }
+  .header-inner { justify-content: space-between; min-height: 0; width: var(--wide); min-width: max-content; }
+  .site-title { font-size: min(calc(.5 * 1.2vw + 1rem), 1.5rem); margin-right: min(2vw, 30px); }
   .nav { display: flex; flex-wrap: wrap; align-items: center; }
   .burger { display: none; }
 }
@@ -279,17 +279,15 @@ main {
 .b.text.list .cols p:last-child { margin-bottom: 0; }
 @media (min-width: 800px) {
   .b.text.list .cols { columns: 2; column-gap: calc(var(--fit-w) / 14); }
-  /* keep lines of running text readable on the wide layout */
-  .b.text:not(.list) > p, .b.text > h4 { max-width: 760px; }
 }
 
 /* About on desktop: a small photo on the left (163px wide) and, right next to it, the text with the
-   CV buttons under it. Photo + gap + text together are exactly as wide as the Director Statement
-   text on the film pages (--about-w). The photo is exactly as tall as the text + buttons, so its top
+   CV buttons under it. Photo + gap + text together are exactly as wide as the layout
+   (--about-w), like the text on the film pages. The photo is exactly as tall as the text + buttons, so its top
    lines up with the first line of text and its bottom with the buttons.
    Columns: photo | 40px gap | text. Filmography and Contact follow below. */
 @media (min-width: 800px) {
-  main.about { --about-w: min(760px, calc(var(--fit-w) * 12 / 14)); --btn-w: min(167px, calc(50% - 28px)); }
+  main.about { --about-w: var(--fit-w); --btn-w: min(167px, calc(50% - 28px)); }
   main.about .fe { grid-template-columns: var(--fit-x) 163px 40px calc(var(--about-w) - 203px) minmax(0, 1fr); }
   main.about .fe > .b.btn-l, main.about .fe > .b.btn-r { width: var(--btn-w); }
   main.about .fe > .b.btn-r { margin-left: calc(var(--btn-w) + 56px); }
