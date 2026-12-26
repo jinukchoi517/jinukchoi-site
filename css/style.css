@@ -20,9 +20,13 @@
   --site-max-width: 1200px;    /* content max width */
   --mobile-unit: calc(.012 * min(100vh, 900px));   /* mobile type scale unit */
   --header-h: calc(2vw + 37px);                    /* fixed header height (mobile header) */
+  --menu-gap: 0px;                                 /* extra space between the menu and the page content */
 }
 @media (min-width: 800px) {
-  :root { --header-h: calc(2vw + max(27.2px, 1.2 * min(.6vw + 16px, 24px))); }
+  :root {
+    --header-h: calc(2vw + max(27.2px, 1.2 * min(.6vw + 16px, 24px)));
+    --menu-gap: calc(2vw + 24px);   /* makes the gap under the menu about three times the original */
+  }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -131,7 +135,7 @@ p { margin: 1rem 0; line-height: 1.5; }
 
 @media (min-width: 800px) {
   .header-wrap { padding: 1vw var(--site-gutter); }
-  .header-inner { justify-content: flex-start; min-height: 0; }
+  .header-inner { justify-content: center; min-height: 0; }
   .site-title { font-size: min(calc(.5 * 1.2vw + 1rem), 1.5rem); margin-right: 3.8vw; }
   .nav { display: flex; flex-wrap: wrap; align-items: center; }
   .burger { display: none; }
@@ -163,7 +167,7 @@ p { margin: 1rem 0; line-height: 1.5; }
 @media (min-width: 800px) { .menu { display: none; } }
 
 /* ---------- Page / grid ---------- */
-main { display: block; padding-top: var(--header-h); }
+main { display: block; padding-top: calc(var(--header-h) + var(--menu-gap)); }
 main.home { padding-bottom: 5vw; }
 
 /* The 8-column (mobile) / 24-column (desktop) layout grid */
@@ -204,7 +208,7 @@ main.fit .fe {
   grid-template-columns: var(--fit-x) repeat(14, calc(var(--fit-w) / 14)) minmax(0, 1fr);
 }
 main.home.fit .fe {
-  grid-template-rows: repeat(12, calc(var(--fit-w) / 28 + .8px)) repeat(3, minmax(calc(var(--container-width) * .0215), auto));
+  grid-template-rows: repeat(12, calc(var(--fit-w) / 28 + .8px)) repeat(2, minmax(calc(var(--container-width) * .0215), auto));
 }
 /* videos and still galleries grow with the width, so keep a fixed gap under them */
 main.fit .b.video, main.fit .b.gallery { padding-bottom: 20px; }
@@ -216,6 +220,9 @@ main.fit .b.image.fill img { position: static; align-self: flex-start; height: a
 .b.text > :first-child { margin-top: 0; }
 .b.text > :last-child { margin-bottom: 0; }
 .b.text p, .b.text h4 { white-space: pre-wrap; }
+
+/* Home (desktop): the year sits on the title's line, pushed to the right edge of the poster */
+@media (min-width: 768px) { .b.text.year { justify-self: end; } }
 
 /* image blocks */
 .b.image img {
@@ -350,3 +357,4 @@ main.fit .b.image.fill img { position: static; align-self: flex-start; height: a
 /* ---------- 404 ---------- */
 .notfound { padding: 0 var(--mobile-gutter) 5vw; max-width: calc(var(--site-max-width) + var(--mobile-gutter) * 2); margin: 0 auto; }
 @media (min-width: 768px) { .notfound { padding: 0 var(--site-gutter) 5vw; max-width: calc(var(--site-max-width) + var(--site-gutter) * 2); } }
+main.fit .notfound { margin: 0; max-width: none; padding-left: var(--fit-x); }
