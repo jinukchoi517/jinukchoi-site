@@ -87,15 +87,16 @@ p { margin: 1rem 0; line-height: 1.5; }
   line-height: 1;
   background: #fff;   /* so page content never shows through the title and menu while scrolling */
 }
-/* desktop: content fades out just under the menu instead of being cut off right below the text */
+/* desktop: the white area continues down to where the page content starts; only its last 12px
+   fade out, so scrolled content disappears softly along a narrow band (change 12px for a wider
+   or narrower fade) */
 @media (min-width: 800px) {
   .header::after {
     content: "";
     position: absolute;
     left: 0; right: 0; top: 100%;
     height: var(--menu-gap);
-    background: linear-gradient(#fff, rgba(255, 255, 255, 0));
-    pointer-events: none;
+    background: linear-gradient(#fff calc(100% - 12px), rgba(255, 255, 255, 0));
   }
 }
 .header-wrap { padding: 1vw var(--mobile-gutter); }
@@ -282,13 +283,13 @@ main {
   .b.text:not(.list) > p, .b.text > h4 { max-width: 760px; }
 }
 
-/* About on desktop: the text, CV buttons and photo keep their own size (columns of at most 55.7px)
-   instead of stretching with the wide layout; the photo stays on the right edge under "About". */
+/* About on desktop: photo on top, then the text, then the CV buttons. The photo and buttons keep
+   their own size (columns of at most 55.7px) instead of stretching with the wide layout; the text
+   is as wide as the Director Statement text on the film pages. */
 @media (min-width: 800px) {
   main.about { --u: min(55.7px, calc(var(--fit-w) / 14)); }
-  main.about .fe { grid-template-columns: var(--fit-x) repeat(10, var(--u)) calc(var(--fit-w) - 14 * var(--u)) repeat(4, var(--u)) minmax(0, 1fr); }
-  main.about .fe > .b.image.fill { grid-column: 13 / 17; }
-  main.about .b.image.fill img { left: calc(var(--u) / 2); width: calc(100% - var(--u) / 2); }
+  main.about .fe { grid-template-columns: var(--fit-x) repeat(14, var(--u)) minmax(0, 1fr); }
+  main.about .b.text > p { max-width: min(760px, calc(var(--fit-w) * 12 / 14)); }
 }
 
 /* image blocks */
@@ -302,19 +303,8 @@ main {
   object-position: 50% 50%;
 }
 .b.image.contain img { object-fit: contain; }
-/* About photo. Phones: a square. Desktop: 3.5 columns wide with its right edge on the menu's
-   right edge, and exactly as tall as the text + CV buttons beside it. */
+/* About photo: a square */
 .b.image.fill img { aspect-ratio: 1 / 1; }
-@media (min-width: 800px) {
-  .b.image.fill img {
-    position: absolute;
-    top: 0;
-    left: calc(var(--fit-w) / 28);
-    width: calc(100% - var(--fit-w) / 28);
-    height: 100%;
-    aspect-ratio: auto;
-  }
-}
 
 /* video embeds */
 .embed { position: relative; width: 100%; background: #000; }
