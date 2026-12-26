@@ -294,6 +294,11 @@ main {
   main.about .b.image.fill img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; aspect-ratio: auto; object-position: 20% 50%; }
 }
 
+/* Long running text (About introduction, synopsis, Director Statement) is justified on desktop:
+   both edges straight, the last line of each paragraph left-aligned. On phones the lines are short
+   and justifying opens wide gaps between words, so the text stays left-aligned there. */
+@media (min-width: 800px) { .b.text.long p { text-align: justify; } }
+
 /* image blocks */
 .b.image a { display: block; }
 .b.image img {
