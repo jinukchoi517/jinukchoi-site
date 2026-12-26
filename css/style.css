@@ -62,7 +62,7 @@ h4 {
   font-style: normal;
   line-height: 1.1712;
   letter-spacing: -.02em;
-  margin: 2rem 0;
+  margin: 0 0 var(--gap-h);
   font-size: calc(.6 * var(--mobile-unit) + 1rem);
 }
 p { margin: 1rem 0; line-height: 1.5; }
@@ -126,6 +126,7 @@ p { margin: 1rem 0; line-height: 1.5; }
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
+.burger:focus { outline: none; }
 .burger span {
   position: absolute;
   left: 6px;
@@ -167,95 +168,128 @@ p { margin: 1rem 0; line-height: 1.5; }
 .menu-open .menu { opacity: 1; visibility: visible; transition: opacity .25s ease, visibility 0s; }
 .menu a {
   display: block;
-  padding: 0 5vw;
-  font-size: 8.5vw;
-  line-height: 1;
+  padding: 0 var(--mobile-gutter);
+  font-size: 16px;      /* same size as the site title */
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
 }
-.menu a span { display: inline-block; margin: 3.5vw 5vw; }
+.menu a span { display: inline-block; margin: 14px 0; }
 @media (min-width: 800px) { .menu { display: none; } }
 
 /* ---------- Page / grid ---------- */
-main { display: block; padding-top: calc(var(--header-h) + var(--menu-gap)); }
-main.home { padding-bottom: 5vw; }
-main.home.fit { margin-top: -4.8px; }   /* the posters sit 4.8px inside their blocks; keep the gap equal on Home too */
+/* One spacing scale for every page, so gaps of the same kind are always the same size. */
+:root {
+  --gap-s: 44px;   /* between sections */
+  --gap-h: 24px;   /* under a heading, and between a block and what belongs to it */
+  --gap-p: 16px;   /* between paragraphs / parts of the same list */
+  --gap-m: 16px;   /* between stacked videos and stills */
+  --gap-c: 8px;    /* between a poster and its caption */
+}
+@media (min-width: 800px) {
+  :root { --gap-s: 51.6px; --gap-h: 32px; --gap-m: 20px; --gap-c: 6px; }
+}
 
-/* The 8-column (mobile) / 24-column (desktop) layout grid */
+main {
+  display: block;
+  padding-top: calc(var(--header-h) + var(--menu-gap));
+  padding-bottom: var(--gap-s);
+  /* used until js/site.js measures the menu (see below) */
+  --fit-x: var(--site-gutter);
+  --fit-w: min(var(--site-max-width), 90vw);
+}
+
+/* Layout grid. Rows are as tall as their content, so nothing can overlap.
+   Each block says which row and columns it uses:  --m for phones (8 columns),
+   --d for desktop (14 columns), written as  row / first column line / row + 1 / last column line.
+   The gap above a block comes from its m-g? (phone) and d-g? (desktop) classes. */
 .fe {
-  --grid-gutter: var(--mobile-gutter);
-  --cell-max-width: calc(var(--site-max-width) / 8);
   display: grid;
-  position: relative;
-  grid-template-rows: repeat(var(--rm), minmax(24px, auto));
-  grid-template-columns: minmax(var(--grid-gutter), 1fr) repeat(8, minmax(0, var(--cell-max-width))) minmax(var(--grid-gutter), 1fr);
+  grid-template-columns: var(--mobile-gutter) repeat(8, minmax(0, 1fr)) var(--mobile-gutter);
+  grid-auto-rows: auto;
   overflow-x: hidden;
   overflow-x: clip;
 }
 .fe > .b {
   grid-area: var(--m);
-  z-index: var(--zm);
   position: relative;
-  display: flex;
   min-width: 0;
   overflow-wrap: break-word;
 }
-@media (min-width: 768px) {
-  .fe {
-    --grid-gutter: var(--site-gutter);
-    --cell-max-width: calc(var(--site-max-width) / 24);
-    --container-width: min(var(--site-max-width), calc(100vw - var(--site-gutter) * 2));
-    grid-template-rows: repeat(var(--rd), minmax(calc(var(--container-width) * .0215), auto));
-    grid-template-columns: minmax(var(--grid-gutter), 1fr) repeat(24, minmax(0, var(--cell-max-width))) minmax(var(--grid-gutter), 1fr);
-  }
-  .fe > .b { grid-area: var(--d); z-index: var(--zd); }
+@media (max-width: 799.98px) {
+  .m-g0 { margin-top: 0; }
+  .m-gs { margin-top: var(--gap-s); }
+  .m-gh { margin-top: var(--gap-h); }
+  .m-gp { margin-top: var(--gap-p); }
+  .m-gm { margin-top: var(--gap-m); }
+  .m-gc { margin-top: var(--gap-c); }
 }
-
-/* Desktop menu showing: every page's content spans from the site title's left edge
-   to the last menu link's right edge ("About"). js/site.js measures both and sets
-   --fit-x / --fit-w on <main>. The 14 content columns then share that width. */
-main.fit .fe {
-  --container-width: var(--site-max-width);
-  grid-template-columns: var(--fit-x) repeat(14, calc(var(--fit-w) / 14)) minmax(0, 1fr);
+/* Home on phones/tablets: posters are 6 of 8 columns wide and centred; the columns stop growing
+   at 50px so a poster never gets wider than 300px */
+@media (max-width: 799.98px) {
+  main.home .fe { grid-template-columns: minmax(var(--mobile-gutter), 1fr) repeat(8, minmax(0, 50px)) minmax(var(--mobile-gutter), 1fr); }
 }
-main.home.fit .fe {
-  grid-template-rows: repeat(12, calc(var(--fit-w) / 28 + .8px)) repeat(2, minmax(calc(var(--container-width) * .0215), auto));
+/* Desktop: the 14 columns span from the site title's left edge to the last menu link's
+   right edge ("About"). js/site.js measures both and sets --fit-x / --fit-w on <main>. */
+@media (min-width: 800px) {
+  .fe { grid-template-columns: var(--fit-x) repeat(14, calc(var(--fit-w) / 14)) minmax(0, 1fr); }
+  .fe > .b { grid-area: var(--d); }
+  .d-g0 { margin-top: 0; }
+  .d-gs { margin-top: var(--gap-s); }
+  .d-gh { margin-top: var(--gap-h); }
+  .d-gp { margin-top: var(--gap-p); }
+  .d-gm { margin-top: var(--gap-m); }
+  .d-gc { margin-top: var(--gap-c); }
 }
-/* videos and still galleries grow with the width, so keep a fixed gap under them */
-main.fit .b.video, main.fit .b.gallery { padding-bottom: 20px; }
-/* About photo: 3.5 columns wide, right edge on the menu's right edge, and exactly as tall
-   as the rows it spans, so its bottom edge lines up with the CV buttons beside it */
-main.fit .b.image.fill img { left: calc(var(--fit-w) / 28); width: calc(100% - var(--fit-w) / 28); }
 
 /* text blocks */
-.b.text { display: block; }
 .b.text > :first-child { margin-top: 0; }
 .b.text > :last-child { margin-bottom: 0; }
 .b.text p, .b.text h4 { white-space: pre-wrap; }
-
-/* Home (desktop): the year sits on the title's line, pushed to the right edge of the poster */
-@media (min-width: 768px) { .b.text.year { justify-self: end; } }
+/* Home: the year sits on the title's line, pushed to the right edge of the poster */
+.b.text.year { justify-self: end; }
+/* text placed beside an image on phones */
+@media (max-width: 799.98px) { .b.text.beside { align-self: center; padding-left: var(--gap-p); } }
 
 /* image blocks */
+.b.image a { display: block; }
 .b.image img {
-  position: absolute;
-  top: 0; left: 0;
-  width: 100%; height: 100%;
-  object-fit: contain;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--ar);
+  object-fit: cover;
   object-position: 50% 50%;
 }
-.b.image.fill img { object-fit: cover; }
+.b.image.contain img { object-fit: contain; }
+/* About photo. Phones: a square. Desktop: 3.5 columns wide with its right edge on the menu's
+   right edge, and exactly as tall as the text + CV buttons beside it. */
+.b.image.fill img { aspect-ratio: 1 / 1; }
+@media (min-width: 800px) {
+  .b.image.fill img {
+    position: absolute;
+    top: 0;
+    left: calc(var(--fit-w) / 28);
+    width: calc(100% - var(--fit-w) / 28);
+    height: 100%;
+    aspect-ratio: auto;
+  }
+}
 
 /* video embeds */
-.b.video { align-items: flex-start; }
 .embed { position: relative; width: 100%; background: #000; }
 .embed iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
 
 /* pill buttons */
-.b.button { align-items: stretch; }
+.b.button { display: flex; align-items: stretch; }
+/* phones: the two CV buttons share the row with a gap between them */
+@media (max-width: 799.98px) { .b.btn-l { margin-right: 12.5%; } .b.btn-r { margin-left: 12.5%; } }
 .btn {
   flex: 1;
   display: flex;
   align-items: center;
   justify-content: center;
+  min-height: 26px;
   padding: 0 1.3rem;
   border: 1px solid rgb(112, 112, 112);
   border-radius: 300px;
@@ -369,4 +403,4 @@ main.fit .b.image.fill img { left: calc(var(--fit-w) / 28); width: calc(100% - v
 /* ---------- 404 ---------- */
 .notfound { padding: 0 var(--mobile-gutter) 5vw; max-width: calc(var(--site-max-width) + var(--mobile-gutter) * 2); margin: 0 auto; }
 @media (min-width: 768px) { .notfound { padding: 0 var(--site-gutter) 5vw; max-width: calc(var(--site-max-width) + var(--site-gutter) * 2); } }
-main.fit .notfound { margin: 0; max-width: none; padding-left: var(--fit-x); }
+@media (min-width: 800px) { .notfound { margin: 0; max-width: none; padding-left: var(--fit-x); } }
