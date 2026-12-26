@@ -19,10 +19,9 @@
      --bg        page background
      --fg        text, links, menu, icons
      --bg-clear  the background colour at zero opacity (used for the soft edge under the menu) */
-  --bg: #000;
-  --fg: #e0e0e0;
-  --bg-clear: rgba(0, 0, 0, 0);
-  color-scheme: dark;           /* dark scrollbars and browser controls */
+  --bg: #fff;
+  --fg: #000;
+  --bg-clear: rgba(255, 255, 255, 0);
   --site-gutter: 5vw;          /* desktop page padding */
   --mobile-gutter: 6vw;        /* mobile page padding */
   --site-max-width: 1200px;    /* content max width */
@@ -333,8 +332,6 @@ main {
   object-position: 50% 50%;
 }
 .b.image.contain img { object-fit: contain; }
-/* dark page: a logo drawn in dark grey on a transparent background is inverted so it stays visible */
-.b.image.contain img { filter: invert(1) hue-rotate(180deg); }
 /* About photo: a square on phones, showing the head and shoulders of the portrait */
 .b.image.fill img { aspect-ratio: 1 / 1; object-position: 45% 25%; }
 
