@@ -49,6 +49,43 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
   }
 
+  /* ---------- Justified text that adapts to the screen width ----------
+     Long text is justified by the stylesheet. On a narrow screen a justified line can end up
+     with very wide gaps between words. After every layout change, each paragraph is measured:
+     if any gap between two words is wider than 0.75 of the letter size, that paragraph is shown
+     left-aligned instead (class "ragged"); otherwise it stays justified. */
+  var longText = document.querySelectorAll('.b.text.long p');
+  if (longText.length && document.createRange) {
+    var tuneJustify = function () {
+      Array.prototype.forEach.call(longText, function (p) {
+        p.classList.remove('ragged');
+        var cs = getComputedStyle(p);
+        if (cs.textAlign !== 'justify') return;
+        var limit = parseFloat(cs.fontSize) * 0.75;
+        var range = document.createRange();
+        var walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT, null);
+        var node, tooWide = false;
+        while (!tooWide && (node = walker.nextNode())) {
+          var t = node.data;
+          for (var i = 0; i < t.length; i++) {
+            if (t.charCodeAt(i) !== 32) continue;
+            range.setStart(node, i);
+            range.setEnd(node, i + 1);
+            var rects = range.getClientRects();
+            if (rects.length === 1 && rects[0].width > limit) { tooWide = true; break; }
+          }
+        }
+        if (tooWide) p.classList.add('ragged');
+      });
+    };
+    var tuneTimer;
+    var tuneSoon = function () { clearTimeout(tuneTimer); tuneTimer = setTimeout(tuneJustify, 80); };
+    tuneJustify();
+    window.addEventListener('resize', tuneSoon);
+    window.addEventListener('load', tuneJustify);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(tuneJustify);
+  }
+
   /* ---------- Full-screen view of a still ----------
      One shared overlay for all galleries. open(list of image URLs, index, callback)
      shows a still large; arrows / arrow keys / swipe move through the stills,

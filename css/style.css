@@ -15,6 +15,14 @@
 
 /* ---------- Base ---------- */
 :root {
+  /* Site colours. Change these three values to recolour the whole site.
+     --bg        page background
+     --fg        text, links, menu, icons
+     --bg-clear  the background colour at zero opacity (used for the soft edge under the menu) */
+  --bg: #000;
+  --fg: #e0e0e0;
+  --bg-clear: rgba(0, 0, 0, 0);
+  color-scheme: dark;           /* dark scrollbars and browser controls */
   --site-gutter: 5vw;          /* desktop page padding */
   --mobile-gutter: 6vw;        /* mobile page padding */
   --site-max-width: 1200px;    /* content max width */
@@ -46,8 +54,8 @@ html { overflow-y: scroll; }
 }
 body {
   margin: 0;
-  background: #fff;
-  color: #000;
+  background: var(--bg);
+  color: var(--fg);
   font-family: "Almarai";
   font-size: 16px;
   font-weight: 400;
@@ -56,7 +64,7 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 body.menu-open { overflow: hidden; }
-a, a:link, a:visited, a:hover, a:focus, a:active { color: #000; text-decoration: none; }
+a, a:link, a:visited, a:hover, a:focus, a:active { color: var(--fg); text-decoration: none; }
 img { border: 0; }
 strong { font-weight: 700; }
 
@@ -85,9 +93,9 @@ p { margin: 1rem 0; line-height: 1.5; }
   top: 0; left: 0; right: 0;
   z-index: 1000;
   line-height: 1;
-  background: #fff;   /* so page content never shows through the title and menu while scrolling */
+  background: var(--bg);   /* so page content never shows through the title and menu while scrolling */
 }
-/* desktop: the white area continues down to where the page content starts; only its last 6px
+/* desktop: the page-coloured area continues down to where the page content starts; only its last 6px
    fade out, so scrolled content disappears softly along a narrow band (change 6px for a wider
    or narrower fade) */
 @media (min-width: 800px) {
@@ -96,7 +104,7 @@ p { margin: 1rem 0; line-height: 1.5; }
     position: absolute;
     left: 0; right: 0; top: 100%;
     height: var(--menu-gap);
-    background: linear-gradient(#fff calc(100% - 6px), rgba(255, 255, 255, 0));
+    background: linear-gradient(var(--bg) calc(100% - 6px), var(--bg-clear));
   }
 }
 .header-wrap { padding: 1vw var(--mobile-gutter); }
@@ -150,7 +158,7 @@ p { margin: 1rem 0; line-height: 1.5; }
   position: absolute;
   left: 12px;
   width: 20px; height: 2px;
-  background: #000;
+  background: var(--fg);
   transition: transform .25s ease, opacity .25s ease, width .25s ease, background-color .25s ease;
 }
 .burger span:nth-child(1) { top: 11px; }
@@ -178,7 +186,7 @@ p { margin: 1rem 0; line-height: 1.5; }
   flex-direction: column;
   justify-content: center;
   padding-top: var(--header-h);
-  background: #fff;
+  background: var(--bg);
   opacity: 0;
   visibility: hidden;
   transition: opacity .25s ease, visibility 0s linear .25s;
@@ -282,22 +290,37 @@ main {
 }
 
 /* About on desktop: a small photo on the left (163px wide) and, right next to it, the text with the
-   CV buttons under it. Photo + gap + text together are exactly as wide as the layout
-   (--about-w), like the text on the film pages. The photo is exactly as tall as the text + buttons, so its top
-   lines up with the first line of text and its bottom with the buttons.
+   CV line under it. Photo + gap + text together are exactly as wide as the layout
+   (--about-w), like the text on the film pages. The photo is exactly as tall as the text + CV line, so its top
+   lines up with the first line of text and its bottom with the CV line.
    Columns: photo | 40px gap | text. Filmography and Contact follow below. */
 @media (min-width: 800px) {
-  main.about { --about-w: var(--fit-w); --btn-w: min(167px, calc(50% - 28px)); }
+  main.about { --about-w: var(--fit-w); }
   main.about .fe { grid-template-columns: var(--fit-x) 163px 40px calc(var(--about-w) - 203px) minmax(0, 1fr); }
-  main.about .fe > .b.btn-l, main.about .fe > .b.btn-r { width: var(--btn-w); }
-  main.about .fe > .b.btn-r { margin-left: calc(var(--btn-w) + 56px); }
   main.about .b.image.fill img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; aspect-ratio: auto; object-position: 20% 50%; }
 }
 
-/* Long running text (About introduction, synopsis, Director Statement) is justified on desktop:
-   both edges straight, the last line of each paragraph left-aligned. On phones the lines are short
-   and justifying opens wide gaps between words, so the text stays left-aligned there. */
-@media (min-width: 800px) { .b.text.long p { text-align: justify; } }
+/* Long running text (About introduction, synopsis, Director Statement) is justified at every
+   width: both edges straight, the last line of each paragraph left-aligned.
+   - Korean: the extra space is spread between the characters, so no wide gaps appear between words.
+   - English on phones and tablets: long words may be hyphenated at the end of a line, which keeps
+     the gaps between words small on short lines.
+   - Where a paragraph would still get very wide gaps (narrow columns), it falls back to
+     left-aligned automatically; see "ragged" below. */
+.b.text.long p { text-align: justify; }
+.b.text.long p[lang="ko"] { text-justify: inter-character; }
+@media (max-width: 799.98px) { .b.text.long p:not([lang="ko"]) { -webkit-hyphens: auto; hyphens: auto; } }
+/* js/site.js adds "ragged" to a paragraph whose justified lines would have very wide gaps at the
+   current screen width; that paragraph is then shown left-aligned, without hyphenation. */
+.b.text.long p.ragged { text-align: left; -webkit-hyphens: manual; hyphens: manual; }
+
+/* About: CV line  —  "CV   국문 / English"  (label in the site-title typeface, languages as links) */
+.cv-row { display: flex; align-items: baseline; margin: 0; }
+.cv-label { font-family: "Libre Baskerville"; font-size: 1.2em; letter-spacing: -.02em; margin-right: 1.25em; }
+.cv-row a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .28em; }
+.cv-row a { padding: .6em .35em; margin: -.6em -.35em; }   /* larger tap area, same look */
+.cv-sep { margin: 0 .7em; }
+@media (hover: hover) { .cv-row a:hover { opacity: .55; } }
 
 /* image blocks */
 .b.image a { display: block; }
@@ -310,6 +333,8 @@ main {
   object-position: 50% 50%;
 }
 .b.image.contain img { object-fit: contain; }
+/* dark page: a logo drawn in dark grey on a transparent background is inverted so it stays visible */
+.b.image.contain img { filter: invert(1) hue-rotate(180deg); }
 /* About photo: a square on phones, showing the head and shoulders of the portrait */
 .b.image.fill img { aspect-ratio: 1 / 1; object-position: 45% 25%; }
 
@@ -319,8 +344,6 @@ main {
 
 /* pill buttons */
 .b.button { display: flex; align-items: stretch; }
-/* phones: the two CV buttons share the row with a gap between them */
-@media (max-width: 799.98px) { .b.btn-l { margin-right: 12.5%; } .b.btn-r { margin-left: 12.5%; } }
 .btn {
   flex: 1;
   display: flex;
