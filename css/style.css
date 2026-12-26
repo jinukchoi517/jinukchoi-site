@@ -118,26 +118,27 @@ p { margin: 1rem 0; line-height: 1.5; }
 /* burger */
 .burger {
   position: relative;
-  width: 47px; height: 37px;
-  padding: 1px 6px;
-  margin: 0;
+  width: 44px; height: 37px;   /* tap area; the drawn icon is smaller (below) */
+  padding: 0;
+  margin: 0 -12px 0 0;         /* icon's right edge sits on the page margin, like the title's left edge */
   border: 0;
   background: none;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
 .burger:focus { outline: none; }
+/* The icon is as tall as the capital letters of the site title (13px) and sits on the same line. */
 .burger span {
   position: absolute;
-  left: 6px;
-  width: 35px; height: 3px;
+  left: 12px;
+  width: 20px; height: 2px;
   background: #000;
   transition: transform .25s ease, opacity .25s ease, width .25s ease, background-color .25s ease;
 }
-.burger span:nth-child(1) { top: 7.5px; }
-.burger span:nth-child(2) { top: 17px; }
-.burger span:nth-child(3) { top: 26.5px; }
-.menu-open .burger span { background: rgb(112, 112, 112); width: 28px; left: 9.5px; top: 17px; }
+.burger span:nth-child(1) { top: 11px; }
+.burger span:nth-child(2) { top: 16.5px; }
+.burger span:nth-child(3) { top: 22px; }
+.menu-open .burger span { background: rgb(112, 112, 112); width: 17px; left: 13.5px; top: 16.5px; }
 .menu-open .burger span:nth-child(1) { transform: rotate(45deg); }
 .menu-open .burger span:nth-child(2) { opacity: 0; }
 .menu-open .burger span:nth-child(3) { transform: rotate(-45deg); }
