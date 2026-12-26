@@ -266,6 +266,8 @@ main.fit .b.image.fill img { left: calc(var(--fit-w) / 28); width: calc(100% - v
   transition: background-color .1s linear, color .1s linear;
 }
 @media (hover: hover) { .btn:hover { background-color: rgb(112, 112, 112); } }
+/* no browser focus ring: after a click it made one button's outline look thicker than the other's */
+.btn:focus, .btn:focus-visible { outline: none; }
 
 /* ---------- Gallery (slideshow + thumbnail strip) ---------- */
 .b.gallery { display: block; }
