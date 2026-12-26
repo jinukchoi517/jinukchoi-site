@@ -15,6 +15,25 @@
     });
   }
 
+  /* ---------- Second video on a page ----------
+     It starts loading once the first video is in (or after 3 seconds at the latest),
+     so the top of the page comes up first. */
+  var laterFrames = document.querySelectorAll('iframe[data-src]');
+  if (laterFrames.length) {
+    var loadLater = function () {
+      laterFrames.forEach(function (f) {
+        if (!f.hasAttribute('src')) f.setAttribute('src', f.getAttribute('data-src'));
+      });
+    };
+    var firstFrame = document.querySelector('.embed iframe[src]');
+    if (!firstFrame || document.readyState === 'complete') loadLater();
+    else {
+      firstFrame.addEventListener('load', loadLater);
+      window.addEventListener('load', loadLater);
+      setTimeout(loadLater, 3000);
+    }
+  }
+
   /* ---------- Mobile menu ---------- */
   var burger = document.querySelector('.burger');
   if (burger) {
