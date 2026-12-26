@@ -21,16 +21,24 @@
   --mobile-unit: calc(.012 * min(100vh, 900px));   /* mobile type scale unit */
   --header-h: calc(2vw + 37px);                    /* fixed header height (mobile header) */
   --menu-gap: 0px;                                 /* extra space between the menu and the page content */
+  --menu-top: 0px;                                 /* extra space above the menu */
 }
 @media (min-width: 800px) {
   :root {
-    --header-h: calc(2vw + max(27.2px, 1.2 * min(.6vw + 16px, 24px)));
+    --menu-top: calc(1vw + 6px);    /* doubles the space between the top of the window and the menu */
+    --header-h: calc(2vw + var(--menu-top) + max(27.2px, 1.2 * min(.6vw + 16px, 24px)));
     --menu-gap: calc(2vw + 24px);   /* makes the gap under the menu about three times the original */
   }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+/* Always keep room for the vertical scrollbar, so pages with and without scrolling
+   line up and nothing shifts sideways when moving between them. */
+html { overflow-y: scroll; }
+@supports (scrollbar-gutter: stable) {
+  html { overflow-y: auto; scrollbar-gutter: stable; }
+}
 body {
   margin: 0;
   background: #fff;
@@ -134,7 +142,7 @@ p { margin: 1rem 0; line-height: 1.5; }
 .menu-open .burger span:nth-child(3) { transform: rotate(-45deg); }
 
 @media (min-width: 800px) {
-  .header-wrap { padding: 1vw var(--site-gutter); }
+  .header-wrap { padding: calc(1vw + var(--menu-top)) var(--site-gutter) 1vw; }
   .header-inner { justify-content: center; min-height: 0; }
   .site-title { font-size: min(calc(.5 * 1.2vw + 1rem), 1.5rem); margin-right: 3.8vw; }
   .nav { display: flex; flex-wrap: wrap; align-items: center; }

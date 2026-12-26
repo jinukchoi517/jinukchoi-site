@@ -40,17 +40,7 @@ Squarespace 사이트를 같은 디자인으로 다시 만든 정적 사이트�
 
 기존 주소(`/emptycan`, `/hairuniverse`, `/beyondtheline`, `/reel`, `/about`, `/s/…pdf`)는 그대로 유지됩니다.
 
-## 4. About 페이지의 문의 폼
-
-정적 사이트에는 폼을 받아 줄 서버가 없습니다. 지금은 **Send를 누르면 방문자의 메일 앱이 열리고** 받는 사람(jinukchoi517@gmail.com), 제목, 내용이 채워집니다.
-
-Squarespace처럼 사이트 안에서 바로 전송되게 하려면 Formspree 같은 폼 서비스에 가입해 받은 주소를 `about.html`의 `data-endpoint=""` 안에 넣으면 됩니다.
-
-```html
-<form class="contact-form" data-endpoint="https://formspree.io/f/여기에_ID" ...>
-```
-
-## 5. 내용 수정하기
+## 4. 내용 수정하기
 
 - **텍스트**: 해당 `.html` 파일을 메모장이나 VS Code로 열어 고칩니다. 문단 안의 공백은 화면에 그대로 나오므로 `<p>…</p>` 한 줄 안에서만 고치세요.
 - **이미지 교체**: `images/` 안의 파일을 같은 이름으로 덮어씁니다.
@@ -65,7 +55,7 @@ GitHub 저장소에서 파일을 열고 연필 아이콘으로 고친 뒤 Commit
 ```
 index.html, emptycan.html, hairuniverse.html, beyondtheline.html, reel.html, about.html, 404.html
 css/style.css        디자인 전체
-js/site.js           모바일 메뉴, 스틸 갤러리, 문의 폼
+js/site.js           모바일 메뉴, 스틸 갤러리, 메뉴 폭에 맞춘 정렬
 fonts/               Almarai, Libre Baskerville (오픈 라이선스, 사이트에 포함)
 images/, s/          1번 단계에서 채워지는 이미지와 CV PDF
 ```
