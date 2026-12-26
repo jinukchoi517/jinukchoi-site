@@ -27,7 +27,7 @@
   :root {
     --menu-top: calc(1vw + 6px);    /* doubles the space between the top of the window and the menu */
     --header-h: calc(2vw + var(--menu-top) + max(27.2px, 1.2 * min(.6vw + 16px, 24px)));
-    --menu-gap: calc(1vw - 6px);    /* makes the space under the menu text equal to the space above it */
+    --menu-gap: calc(2vw - 2px);    /* space under the menu text = 1.5 x the space above it */
   }
 }
 
