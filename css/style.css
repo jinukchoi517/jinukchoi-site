@@ -413,6 +413,43 @@ main.home .b.image a { position: relative; }
   .g-cell:hover img { opacity: .82; }
 }
 
+/* ---------- Stills: one row that slides sideways ----------
+   Large stills side by side, the next one peeking in at the right. Swipe, drag with the
+   mouse, use the arrows under the row, or click the still that peeks in. A click on the
+   still in front opens it full screen. (js/site.js adds the arrows and the "1 / 9".) */
+.g-strip {
+  position: relative;
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.g-strip::-webkit-scrollbar { display: none; }
+.g-strip .g-cell { flex: none; width: 86%; scroll-snap-align: start; -webkit-user-drag: none; user-select: none; }
+.g-strip .g-cell img { -webkit-user-drag: none; user-select: none; }
+.g-strip.dragging { scroll-snap-type: none; cursor: grabbing; }
+.g-strip.dragging .g-cell { cursor: grabbing; }
+@media (hover: hover) { .g-strip .g-cell:hover img { opacity: 1; } }
+.g-nav { display: flex; justify-content: flex-end; align-items: center; margin: 10px 0 0; }
+.g-nav button {
+  -webkit-appearance: none; appearance: none;
+  border: 0; background: none; color: inherit; font: inherit; line-height: 1;
+  padding: 1em .9em; margin: -1em 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.g-nav .g-next { margin-right: -.9em; }
+.g-nav button[disabled] { opacity: .25; cursor: default; }
+.g-count { min-width: 3.6em; text-align: center; font-variant-numeric: tabular-nums; }
+@media (min-width: 800px) {
+  .g-strip { gap: 8px; }
+  .g-strip .g-cell { width: 78%; }
+}
+
 /* ---------- Full-screen view of a still (opens when a still in the grid is clicked) ---------- */
 .lightbox {
   position: fixed;

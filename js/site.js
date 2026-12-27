@@ -219,7 +219,10 @@
         new Image().src = list[(idx + 1) % n].src;
         new Image().src = list[(idx + n - 1) % n].src;
       }
-      if (onMove) onMove(idx);
+      if (onMove) {
+        var back = onMove(idx);            /* may name the element to return to when closing */
+        if (back && back.focus) lastFocus = back;
+      }
     }
     function open(items, i, cb) {
       if (!el) build();
@@ -254,6 +257,106 @@
         lightbox.open(items, i);
       });
     });
+  });
+
+  /* ---------- Stills row that slides sideways ----------
+     Swipe / trackpad work by themselves. This adds: the arrows and "1 / 9" under the row,
+     dragging with the mouse, a click on the still that peeks in (slides to it) and a click
+     on the still in front (opens it full screen). */
+  document.querySelectorAll('.g-strip').forEach(function (strip) {
+    var cells = Array.prototype.slice.call(strip.querySelectorAll('a.g-cell'));
+    var n = cells.length;
+    if (!n) return;
+    var items = cells.map(function (a) {
+      var im = a.querySelector('img');
+      return { src: a.getAttribute('href'), alt: im ? im.alt : '' };
+    });
+    var maxScroll = function () { return strip.scrollWidth - strip.clientWidth; };
+    var posOf = function (i) { return Math.min(cells[i].offsetLeft, maxScroll()); };
+    var current = function () {
+      var x = strip.scrollLeft, best = 0, d = Infinity;
+      if (x >= maxScroll() - 2) return n - 1;
+      cells.forEach(function (c, i) {
+        var dd = Math.abs(c.offsetLeft - x);
+        if (dd < d) { d = dd; best = i; }
+      });
+      return best;
+    };
+    var goTo = function (i, instantly) {
+      i = Math.max(0, Math.min(n - 1, i));
+      strip.scrollTo({ left: posOf(i), behavior: instantly ? 'auto' : 'smooth' });
+    };
+
+    /* arrows and counter */
+    var nav = document.createElement('p');
+    nav.className = 'g-nav sqsrte-small';
+    nav.innerHTML = '<button class="g-prev" type="button" aria-label="Previous still">\u2190</button>' +
+      '<span class="g-count" aria-live="polite"></span>' +
+      '<button class="g-next" type="button" aria-label="Next still">\u2192</button>';
+    strip.parentNode.insertBefore(nav, strip.nextSibling);
+    var prev = nav.querySelector('.g-prev'), next = nav.querySelector('.g-next'), count = nav.querySelector('.g-count');
+    var update = function () {
+      var i = current();
+      count.textContent = (i + 1) + ' / ' + n;
+      prev.disabled = i === 0;
+      next.disabled = i === n - 1;
+    };
+    prev.addEventListener('click', function () { goTo(current() - 1); });
+    next.addEventListener('click', function () { goTo(current() + 1); });
+    var ticking = false;
+    strip.addEventListener('scroll', function () {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () { ticking = false; update(); });
+    }, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+
+    /* dragging with the mouse */
+    var down = null, moved = false, snapTimer = 0;
+    strip.addEventListener('mousedown', function (e) {
+      if (e.button !== 0) return;
+      down = { x: e.clientX, left: strip.scrollLeft, i: current() };
+      moved = false;
+    });
+    window.addEventListener('mousemove', function (e) {
+      if (!down) return;
+      var dx = e.clientX - down.x;
+      if (!moved && Math.abs(dx) < 6) return;
+      if (!moved) { moved = true; clearTimeout(snapTimer); strip.classList.add('dragging'); }
+      strip.scrollLeft = down.left - dx;
+      e.preventDefault();
+    });
+    window.addEventListener('mouseup', function (e) {
+      if (!down) return;
+      var dx = e.clientX - down.x, start = down.i;
+      down = null;
+      if (!moved) return;
+      /* settle on the next / previous still when dragged far enough, else on the nearest one */
+      var target = Math.abs(dx) > 50 ? start + (dx < 0 ? 1 : -1) * Math.max(1, Math.round(Math.abs(dx) / cells[0].offsetWidth)) : current();
+      goTo(target);
+      snapTimer = setTimeout(function () { strip.classList.remove('dragging'); }, 450);
+    });
+    strip.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+    /* clicks */
+    cells.forEach(function (a, i) {
+      a.addEventListener('click', function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;   /* open in a new tab as usual */
+        e.preventDefault();
+        if (moved) { moved = false; return; }                          /* that was a drag, not a click */
+        var r = a.getBoundingClientRect(), s = strip.getBoundingClientRect();
+        var shown = Math.min(r.right, s.right) - Math.max(r.left, s.left);
+        if (shown < r.width * 0.9) goTo(i);                             /* the still that peeks in: slide to it */
+        else lightbox.open(items, i, function (k) { goTo(k, true); return cells[k]; });  /* the still in front: full screen */
+      });
+    });
+
+    /* the stills further along are fetched once the page itself is in */
+    var eager = function () {
+      strip.querySelectorAll('img[loading="lazy"]').forEach(function (im) { im.loading = 'eager'; });
+    };
+    if (document.readyState === 'complete') eager(); else window.addEventListener('load', eager);
   });
 
   /* ---------- Contact form ----------
