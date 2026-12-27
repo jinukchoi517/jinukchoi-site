@@ -97,6 +97,15 @@
     });
   }
 
+  /* ---------- Phones: soft edge under the menu once the page is scrolled ---------- */
+  var root = document.documentElement;
+  var markScrolled = function () {
+    var y = window.pageYOffset || root.scrollTop || 0;
+    if (y > 4) root.classList.add('scrolled'); else root.classList.remove('scrolled');
+  };
+  window.addEventListener('scroll', markScrolled, { passive: true });
+  markScrolled();
+
   /* ---------- Mobile menu ---------- */
   var burger = document.querySelector('.burger');
   if (burger) {
