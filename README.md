@@ -44,7 +44,7 @@ Squarespace 사이트를 같은 디자인으로 다시 만든 정적 사이트�
 
 - **텍스트**: 해당 `.html` 파일을 메모장이나 VS Code로 열어 고칩니다. 문단 안의 공백은 화면에 그대로 나오므로 `<p>…</p>` 한 줄 안에서만 고치세요.
 - **이미지 교체**: `images/` 안의 파일을 같은 이름으로 덮어씁니다.
-- **스틸 추가**: `g-main` 안에 `<img data-src="images/…">` 한 줄, `g-track` 안에 `<img src="images/…/thumbs/…">` 한 줄을 추가합니다.
+- **스틸 추가**: 스틸은 격자(PC 3칸, 휴대폰 2칸)로 한 번에 보입니다. `g-grid` 안의 `<a class="g-cell" …>` 한 줄을 복사해 파일 이름만 바꾸면 됩니다. `href`와 `1500w` 앞은 큰 이미지(`images/…/still-10.jpg`), `src`와 `720w` 앞은 격자용 작은 이미지(`images/…/thumbs/still-10.jpg`, 가로 720px)입니다. 스틸 수가 홀수이면 `g-grid odd`, 짝수이면 `g-grid`로 적습니다(휴대폰에서 홀수일 때 첫 장을 크게 보여 줄을 맞춥니다).
 - **영상 교체**: `<iframe src="https://player.vimeo.com/video/숫자">`의 숫자만 바꿉니다.
 - **배치**: 각 블록의 `--d`(데스크톱, 14칸)와 `--m`(모바일, 8칸) 값이 `행/시작열/행+1/끝열`입니다. 행 높이는 내용에 맞춰 자동으로 정해집니다.
 - **간격**: 블록 위쪽 간격은 클래스로 정합니다. `d-gs`/`m-gs`는 섹션 간격, `d-gh`/`m-gh`는 제목 아래 간격, `d-gp`/`m-gp`는 문단 간격, `d-gm`/`m-gm`는 영상·스틸 사이 간격입니다. 실제 크기는 `css/style.css` 위쪽의 `--gap-s`, `--gap-h`, `--gap-p`, `--gap-m`, `--gap-l`(상영 목록 줄 간격) 값 하나씩만 바꾸면 사이트 전체에 적용됩니다.
@@ -56,7 +56,7 @@ Squarespace 사이트를 같은 디자인으로 다시 만든 정적 사이트�
 - **이전/다음 작품 링크**: 작품 페이지 맨 아래 `pager-row` 안의 링크입니다. 작품을 추가하면 앞뒤 페이지의 링크도 함께 고쳐야 합니다.
 - **Trailer / Full Film 전환**: Empty Can, Hair Universe, Beyond the Line은 영상 자리가 하나이고, 그 위의 `<p class="vtabs …">` 안 링크를 누르면 영상이 바뀝니다. 각 링크의 `data-src`가 영상 주소, `data-ratio`가 화면 비율, `href`는 Vimeo·YouTube의 원래 페이지 주소입니다. 처음에 보이는 영상은 바로 아래 `<iframe src="…">`의 주소입니다. 주소 끝에 `#film`을 붙이면(예: `jinukchoi.com/emptycan#film`) 본편이 선택된 상태로 열립니다.
 - **홈 포스터 클립**: PC에서 포스터에 마우스를 올리면 `video/` 폴더의 무음 영상(480×720)이 포스터 위에서 재생됩니다. 같은 이름의 `.mp4`로 덮어쓰면 바뀌고, `index.html`의 `data-clip="video/….mp4?v=…"`에서 `?v=` 뒤 글자를 아무 값으로나 바꾸면 방문자에게 새 파일이 바로 보입니다. 휴대폰에서는 재생되지 않습니다.
-- **스틸 크게 보기**: 큰 스틸을 누르면 화면 가득 열립니다. `g-main` 안의 이미지 목록을 그대로 쓰므로 따로 고칠 것은 없습니다.
+- **스틸 크게 보기**: 격자의 스틸을 누르면 화면 가득 열립니다. `g-grid` 안의 목록을 그대로 쓰므로 따로 고칠 것은 없습니다.
 
 GitHub 저장소에서 파일을 열고 연필 아이콘으로 고친 뒤 Commit하면 1~2분 안에 사이트에 반영됩니다.
 
@@ -65,7 +65,7 @@ GitHub 저장소에서 파일을 열고 연필 아이콘으로 고친 뒤 Commit
 ```
 index.html, emptycan.html, hairuniverse.html, beyondtheline.html, reel.html, about.html, 404.html
 css/style.css        디자인 전체
-js/site.js           모바일 메뉴, 스틸 갤러리와 크게 보기, 메뉴 폭에 맞춘 정렬
+js/site.js           모바일 메뉴, 영상 전환, 포스터 클립, 스틸 크게 보기, 메뉴 폭에 맞춘 정렬
 favicon.ico 외 2개    브라우저 탭 아이콘
 images/share/        공유 미리보기 이미지
 fonts/               Almarai, Libre Baskerville (오픈 라이선스, 사이트에 포함)

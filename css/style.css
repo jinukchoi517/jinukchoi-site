@@ -390,53 +390,30 @@ main.home .b.image a { position: relative; }
   .b.text a:hover, .pager-row a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; }
 }
 
-/* ---------- Gallery (slideshow + thumbnail strip) ---------- */
+/* ---------- Stills: every still at once in a grid ----------
+   3 columns; 2 on phones, where an odd number of stills puts the first one across the full width.
+   A click on a still opens it full screen (see below). */
 .b.gallery { display: block; }
-.g-main {
-  position: relative;
-  aspect-ratio: var(--ratio);
-  background: rgba(175, 175, 175, .1);
-  overflow: hidden;
-  cursor: pointer;
-}
-.g-main img {
-  position: absolute;
-  top: 0; left: 0;
-  width: 100%; height: 100%;
-  object-fit: contain;
-  opacity: 0;
-  transition: opacity .6s ease;
-}
-.g-main img.on { opacity: 1; cursor: zoom-in; }
-.g-arrow {
-  position: absolute;
-  top: 50%;
-  width: 44px; height: 60px;
-  margin: -30px 0 0;
-  padding: 0;
-  border: 0;
-  background: rgba(0, 0, 0, .12) center / 24px 24px no-repeat;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-.g-prev { left: 0; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M15.5 3.5 7 12l8.5 8.5' fill='none' stroke='%23fff' stroke-width='1.6'/%3E%3C/svg%3E"); }
-.g-next { right: 0; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8.5 3.5 17 12l-8.5 8.5' fill='none' stroke='%23fff' stroke-width='1.6'/%3E%3C/svg%3E"); }
-.g-thumbs { margin: 15px 0 -5px; padding: 5px 0; overflow: hidden; }
-.g-track { display: flex; transition: transform .4s ease; }
-.g-track img {
-  flex: none;
+.g-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.g-cell {
   display: block;
-  height: var(--thumb-h, 80px);
-  width: auto;
   aspect-ratio: var(--ratio);
-  object-fit: cover;
-  opacity: .5;
-  cursor: pointer;
-  transition: opacity .3s ease;
+  overflow: hidden;
+  background: rgba(175, 175, 175, .1);
+  cursor: zoom-in;
 }
-.g-track img.on { opacity: 1; }
+.g-cell img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.g-grid.odd .g-cell:first-child { grid-column: 1 / -1; }
+@media (min-width: 800px) {
+  .g-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .g-grid.odd .g-cell:first-child { grid-column: auto; }
+}
+@media (hover: hover) {
+  .g-cell img { transition: opacity .2s ease; }
+  .g-cell:hover img { opacity: .82; }
+}
 
-/* ---------- Full-screen view of a still (opens when the big still is clicked) ---------- */
+/* ---------- Full-screen view of a still (opens when a still in the grid is clicked) ---------- */
 .lightbox {
   position: fixed;
   top: 0; left: 0; right: 0; bottom: 0;

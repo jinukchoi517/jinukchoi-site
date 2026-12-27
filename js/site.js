@@ -1,4 +1,4 @@
-/* jinukchoi.com — small helpers: mobile menu, layout width, still galleries + full-screen view */
+/* jinukchoi.com — small helpers: mobile menu, layout width, stills grid + full-screen view */
 (function () {
   'use strict';
 
@@ -215,6 +215,10 @@
       img.alt = list[idx].alt || '';
       count.textContent = (idx + 1) + ' / ' + n;
       el.querySelector('.lb-prev').style.display = el.querySelector('.lb-next').style.display = n > 1 ? '' : 'none';
+      if (n > 1) {                         /* fetch the neighbours ahead, so moving on is instant */
+        new Image().src = list[(idx + 1) % n].src;
+        new Image().src = list[(idx + n - 1) % n].src;
+      }
       if (onMove) onMove(idx);
     }
     function open(items, i, cb) {
@@ -235,62 +239,21 @@
     return { open: open };
   })();
 
-  /* ---------- Still galleries ---------- */
-  document.querySelectorAll('.gallery').forEach(function (g) {
-    var main = g.querySelector('.g-main');
-    var slides = Array.prototype.slice.call(main.querySelectorAll('img'));
-    var strip = g.querySelector('.g-thumbs');
-    var track = g.querySelector('.g-track');
-    var thumbs = Array.prototype.slice.call(track.querySelectorAll('img'));
-    var n = slides.length, cur = 0, offset = 0;
-
-    function load(i) {
-      var img = slides[(i + n) % n];
-      if (img && !img.getAttribute('src') && img.dataset.src) img.src = img.dataset.src;
-    }
-
-    function keepThumbVisible() {
-      var t = thumbs[cur];
-      if (!t) return;
-      var left = t.offsetLeft, right = left + t.offsetWidth;
-      var view = strip.clientWidth;
-      var max = Math.max(0, track.scrollWidth - view);
-      if (left < offset) offset = left;
-      else if (right > offset + view) offset = right - view;
-      offset = Math.max(0, Math.min(offset, max));
-      track.style.transform = 'translateX(' + (-offset) + 'px)';
-    }
-
-    function show(i) {
-      cur = (i + n) % n;
-      load(cur); load(cur + 1); load(cur - 1);
-      slides.forEach(function (s, k) { s.classList.toggle('on', k === cur); });
-      thumbs.forEach(function (t, k) { t.classList.toggle('on', k === cur); });
-      keepThumbVisible();
-    }
-
-    function enlarge() {
-      var items = slides.map(function (s) { return { src: s.getAttribute('src') || s.dataset.src, alt: s.alt }; });
-      lightbox.open(items, cur, show);
-    }
-    main.addEventListener('click', function (e) {
-      if (e.target.closest('.g-prev')) show(cur - 1);
-      else if (e.target.closest('.g-next')) show(cur + 1);
-      else enlarge();                       /* the still itself: open it full screen */
+  /* ---------- Stills grid: a click on a still opens it full screen ----------
+     Each cell is a plain link to the large still, so it still works without JavaScript. */
+  document.querySelectorAll('.g-grid').forEach(function (grid) {
+    var cells = Array.prototype.slice.call(grid.querySelectorAll('a.g-cell'));
+    var items = cells.map(function (a) {
+      var im = a.querySelector('img');
+      return { src: a.getAttribute('href'), alt: im ? im.alt : '' };
     });
-    thumbs.forEach(function (t, k) {
-      t.addEventListener('click', function () { show(k); });
+    cells.forEach(function (a, i) {
+      a.addEventListener('click', function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;   /* open in a new tab as usual */
+        e.preventDefault();
+        lightbox.open(items, i);
+      });
     });
-    main.setAttribute('tabindex', '0');
-    main.addEventListener('keydown', function (e) {
-      if (e.target !== main) return;
-      if (e.key === 'ArrowLeft') show(cur - 1);
-      if (e.key === 'ArrowRight') show(cur + 1);
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); enlarge(); }
-    });
-    window.addEventListener('resize', keepThumbVisible);
-    window.addEventListener('load', function () { for (var i = 0; i < n; i++) load(i); });
-    show(0);
   });
 
   /* ---------- Contact form ----------
