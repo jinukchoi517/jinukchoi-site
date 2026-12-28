@@ -44,7 +44,7 @@ Squarespace 사이트를 같은 디자인으로 다시 만든 정적 사이트�
 
 - **텍스트**: 해당 `.html` 파일을 메모장이나 VS Code로 열어 고칩니다. 문단 안의 공백은 화면에 그대로 나오므로 `<p>…</p>` 한 줄 안에서만 고치세요.
 - **이미지 교체**: `images/` 안의 파일을 같은 이름으로 덮어씁니다.
-- **인스타그램 링크**: 메뉴 맨 오른쪽의 아이콘(휴대폰 메뉴에서는 `Instagram` 글자)입니다. 아이콘 파일은 `images/instagram.png`(검정, 배경 투명)이고, 크기는 `css/style.css`의 `.nav-ig img`에서 바꿉니다. 주소를 바꾸려면 7개 `.html` 파일에서 `instagram.com/jinukchoi517`을 모두 바꿉니다.
+- **인스타그램 링크**: 메뉴 맨 오른쪽의 아이콘(휴대폰 메뉴에서는 `Instagram` 글자)입니다. 아이콘 파일은 `images/instagram.png`(검정, 배경 투명)이고, 크기는 `css/style.css`의 `.nav-ig img`에서 바꿉니다. 주소를 바꾸려면 7개 `.html` 파일에서 `instagram.com/jinuk517`을 모두 바꿉니다.
 - **홈의 연도·상영시간**: 포스터 아래 오른쪽의 `2025 · 8 min`은 `index.html`의 `2025<span class="rt"> · 8 min</span>` 부분입니다. 숫자만 바꾸면 됩니다.
 - **스틸 추가·삭제**: 스틸은 격자(PC 3칸, 휴대폰 2칸)로 한 번에 보입니다. `g-grid` 안의 `<a class="g-cell" …>` 한 줄이 스틸 한 장입니다. 추가하려면 한 줄을 복사해 파일 이름만 바꾸고, 빼려면 그 줄을 지웁니다. `href`와 `1500w` 앞은 큰 이미지(`images/…/still-10.jpg`), `src`와 `720w` 앞은 격자용 작은 이미지(`images/…/thumbs/still-10.jpg`, 가로 720px)입니다. 스틸 수가 홀수이면 `g-grid odd`, 짝수이면 `g-grid`로 적습니다(휴대폰에서 홀수일 때 첫 장을 크게 보여 줄을 맞춥니다). Beyond the Line은 12장 중 1·3·12번을 빼서 9장만 보입니다(파일 번호는 그대로).
 - **영상 교체**: `<iframe src="https://player.vimeo.com/video/숫자">`의 숫자만 바꿉니다.
